@@ -1,0 +1,38 @@
+name: Assets ophalen
+on: { push: { branches: [assets-ophalen], paths: ['.github/workflows/assets.yml'] } }
+permissions: { contents: write }
+jobs:
+  haal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Bestanden
+        run: |
+          mkdir -p oud && cd oud
+          U=https://oh-mydog.be/wp-content/uploads
+          for f in 2023/06/Logo.png 2021/07/logo-transparant.png 2021/09/Oh-My-Dog-Hondenkapsalon-Leen.jpg 2021/09/Oh-My-Dog-hondenkapsalon-{1,2,3,4}.jpg 2021/07/routebeschrijving.jpeg 2021/07/Oh-My-Dog-prijslijst.jpg 2021/07/bg0{2,3,4,5}.jpg 2021/08/Privacybeleid-Privacy-Policy.pdf; do
+            curl -sSfL -A "Mozilla/5.0" -O "$U/$f" || echo "MIS $f" >> mis.txt
+          done
+          curl -sSL -A "Mozilla/5.0" https://oh-mydog.be/ -o home.html
+          curl -sSL -A "Mozilla/5.0" https://oh-mydog.be/wp-sitemap.xml -o sitemap.xml
+          grep -oE 'https?://[^"]*favicon[^"]*' home.html | sort -u | head -3 | while read l; do curl -sSfL -O "$l" || true; done
+      - name: Screenshots
+        run: |
+          mkdir /tmp/s && cd /tmp/s && npm init -y >/dev/null && npm i playwright >/dev/null && npx playwright install --with-deps chromium >/dev/null
+          cat > s.cjs <<'J'
+          const { chromium } = require('playwright');
+          (async () => { const b = await chromium.launch();
+            for (const [n,w] of [['desktop',1440],['gsm',390]]) {
+              const p = await b.newPage({ viewport: { width: w, height: 900 } });
+              await p.goto('https://oh-mydog.be/', { waitUntil: 'load' }); await p.waitForTimeout(3000);
+              await p.locator('.cmplz-accept, .cmplz-deny').last().click({ timeout: 3000 }).catch(()=>{});
+              for (let y=0;y<8000;y+=500){ await p.evaluate(v=>scrollTo(0,v),y); await p.waitForTimeout(150); }
+              await p.evaluate(()=>scrollTo(0,0)); await p.waitForTimeout(600);
+              await p.screenshot({ path: process.env.GITHUB_WORKSPACE+'/oud/scherm-'+n+'.jpg', type:'jpeg', quality:70, fullPage:true });
+            } await b.close(); })();
+          J
+          node s.cjs
+      - run: |
+          git config user.name assets && git config user.email assets@users.noreply.github.com
+          git add oud && git commit -m "Oude bestanden" && git push
