@@ -5,7 +5,7 @@ export const site = {
   /** workers.dev-adres van de Worker; de automatische klikronde test hier zolang de site niet live is */
   previewUrl: 'https://oh-my-dog.nick-c6f.workers.dev',
   /** Bij de livegang op true zetten: dan test de klikronde het echte domein en mag Google de site indexeren */
-  live: false,
+  live: true,
   name: 'Oh! My Dog',
   description: 'Hondentrimsalon Oh! My Dog van Leen Van Noten in Kalmthout: trimmen, knippen, scheren, wassen en ontwollen. Bekijk de richtprijs voor jouw hond.',
   locale: 'nl-BE',
