@@ -1,5 +1,11 @@
-# Doorverwijzingen (301) van oude URL's naar nieuwe, vooral bij een overzet van WordPress.
-# Eén regel per URL: /oude-url /nieuwe-url 301
-# Voorbeelden:
-# /diensten/schilderwerken-binnen/ /schilderwerken/ 301
-# /contact-2/ /#contact 301
+# Oude WordPress-URL's van oh-mydog.be
+/home/ / 301
+/cookiebeleid-eu/ /privacy/ 301
+/ptb-search/ /#prijzen 301
+/honden/* /#prijzen 301
+/wp-content/uploads/2021/08/Privacybeleid-Privacy-Policy.pdf /privacy/ 301
+/wp-content/uploads/2021/08/Cookiebeleid-Cookie-Policy.pdf /privacy/ 301
+/feed/ / 301
+/comments/feed/ / 301
+/wp-admin/* / 301
+/wp-login.php / 301

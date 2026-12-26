@@ -38,8 +38,8 @@ h1 { font-size: var(--text-xxl); }
 h2 { font-size: var(--text-xl); }
 h3 { font-size: var(--text-l); }
 p { text-wrap: pretty; }
-a { color: var(--color-primary); text-underline-offset: 0.15em; }
-a:hover { color: var(--color-accent); }
+a { color: var(--color-accent-text); text-underline-offset: 0.15em; }
+a:hover { color: var(--color-text); }
 
 /* Lopende tekst uit markdown of een CMS */
 .prose > * + * { margin-top: 1em; }
@@ -57,13 +57,16 @@ a:hover { color: var(--color-accent); }
 .stack > * + * { margin-top: var(--stack-space, var(--space-m)); }
 .eyebrow { font-size: var(--text-s); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent); }
 
+/* Titel met het gouden streepje van Oh! My Dog */
+.titel::after { content: ''; display: block; width: 3.25rem; height: 3px; margin-top: 0.45em; background: var(--color-accent); }
+
 /* Knoppen */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
   padding: 0.8em 1.5em;
   border: 2px solid transparent;
   border-radius: var(--radius-button);
-  font-weight: 600; line-height: 1.2; text-decoration: none;
+  line-height: 1.2; text-decoration: none;
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }

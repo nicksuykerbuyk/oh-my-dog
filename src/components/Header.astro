@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
 import { site } from '../site.config';
 
 const current = Astro.url.pathname;
@@ -7,8 +9,7 @@ const current = Astro.url.pathname;
 <header class="site-header">
   <div class="container site-header__inner">
     <a href="/" class="site-header__logo" aria-label={`${site.name} – naar de homepage`}>
-      <!-- Vervang door het logo van de klant: <img src="/logo.svg" alt="" width="160" height="40" /> -->
-      <span>{site.name}</span>
+      <Image src={logo} alt="" width={139} height={70} densities={[1, 2, 3]} loading="eager" />
     </a>
 
     <button class="site-header__toggle" aria-expanded="false" aria-controls="site-nav">
@@ -55,11 +56,14 @@ const current = Astro.url.pathname;
     display: flex; align-items: center; justify-content: space-between; gap: var(--space-m);
     min-height: var(--header-height);
   }
-  .site-header__logo { font-weight: 700; font-size: var(--text-l); text-decoration: none; color: var(--color-text); }
+  .site-header__logo img { height: 60px; width: auto; }
   .site-nav { display: flex; align-items: center; gap: var(--space-m); }
   .site-nav ul { display: flex; gap: var(--space-m); list-style: none; padding: 0; }
-  .site-nav ul a { color: var(--color-text); text-decoration: none; font-weight: 500; }
-  .site-nav ul a:hover, .site-nav ul a[aria-current='page'] { color: var(--color-accent); }
+  .site-nav ul a { color: var(--color-text); text-decoration: none; }
+  .site-nav ul a:hover, .site-nav ul a[aria-current='page'] { color: var(--color-accent-text); }
+
+  .site-nav .btn { background: var(--color-primary); color: var(--color-accent); }
+  .site-nav .btn:hover { color: var(--color-primary-contrast); }
 
   .site-header__toggle { display: none; background: none; border: 0; padding: 0.75rem; cursor: pointer; }
   .site-header__burger, .site-header__burger::before, .site-header__burger::after {

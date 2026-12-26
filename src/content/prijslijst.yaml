@@ -1,0 +1,152 @@
+# PRIJSLIJST (richtprijzen in euro)
+#
+# Eén prijs:              Beagle: { prijs: 50 }
+# Prijs volgens vacht:    Briard: { weinig: 140, veel: 170 }
+# Extra zoekwoorden:      zoek: "westie"   (niet zichtbaar, enkel om het ras te vinden)
+#
+# De volgorde maakt niet uit: de site zet de rassen zelf alfabetisch.
+
+Affenpinscher: { prijs: 60 }
+Afghaanse Windhond: { weinig: 120, veel: 160 }
+Airedale Terriër: { weinig: 125, veel: 140 }
+Akita Inu: { prijs: 105 }
+Alaskan Malamute: { prijs: 105 }
+Amerikaanse Cocker Spaniël: { weinig: 100, veel: 160 }
+Amerikaanse Staffordshire Terriër: { prijs: 85, zoek: "amstaff stafford" }
+Argentijnse Dog: { prijs: 100 }
+Australian Shepherd: { prijs: 80 }
+Barbet: { prijs: 120 }
+Barzoi: { weinig: 105, veel: 120 }
+Basset Fauve de Bretagne: { weinig: 100, veel: 125 }
+Basset Hound: { prijs: 50 }
+Beagle: { prijs: 50 }
+Bearded Collie: { weinig: 120, veel: 160 }
+Bedlington Terriër: { prijs: 90 }
+Berner Sennenhond: { weinig: 120, veel: 160 }
+Bichon Frisé: { weinig: 85, veel: 100 }
+Bloedhond: { prijs: 100, zoek: "bloodhound" }
+Bobtail: { weinig: 140, veel: 170, zoek: "old english sheepdog" }
+Bolognezer: { weinig: 55, veel: 80 }
+Bordeaux Dog: { prijs: 100, zoek: "bordeauxdog" }
+Border Collie: { prijs: 80 }
+Border Terriër: { weinig: 70, veel: 85 }
+Boston Terriër: { prijs: 50 }
+Bouvier: { weinig: 120, veel: 170 }
+Boxer: { prijs: 85 }
+Briard: { weinig: 140, veel: 170 }
+Cairn Terriër: { weinig: 80, veel: 120 }
+Cane Corso: { prijs: 100 }
+Catalaanse Herder: { weinig: 80, veel: 120 }
+Cavalier King Charles: { weinig: 60, veel: 85 }
+Cesky Terriër: { prijs: 70 }
+Chihuahua: { weinig: 40, veel: 85, zoek: "chiwawa" }
+Chow Chow: { prijs: 100 }
+Clumber Spaniël: { weinig: 90, veel: 155 }
+Dalmatiër: { prijs: 85 }
+Dandie Dinmont: { weinig: 80, veel: 120 }
+Dobermann: { prijs: 85 }
+Drentse Patrijshond: { weinig: 80, veel: 120, zoek: "drent" }
+Duitse Dog: { prijs: 100, zoek: "deense" }
+Duitse Herder: { prijs: 100, zoek: "scheper" }
+Duitse Staande: { weinig: 90, veel: 120 }
+Duitse Staande Draadhaar: { weinig: 100, veel: 125 }
+Dwergkees: { weinig: 60, veel: 80, zoek: "pomeriaan pomeranian" }
+Dwergpinscher: { prijs: 50 }
+Dwergpoedel: { prijs: 60 }
+Dwergschnauzer: { weinig: 85, veel: 100 }
+Engelse Buldog: { prijs: 70, zoek: "bulldog" }
+Engelse Cocker Spaniël: { weinig: 100, veel: 155 }
+Engelse Setter: { weinig: 100, veel: 135 }
+Epagneul Breton: { weinig: 55, veel: 70 }
+Field Spaniël: { weinig: 90, veel: 155 }
+Flatcoated Retriever: { weinig: 90, veel: 120 }
+Fox Terriër: { prijs: 50 }
+Franse Buldog: { prijs: 50, zoek: "frenchie bulldog" }
+Golden Retriever: { weinig: 85, veel: 120, zoek: "goldie" }
+Goldendoodle: { prijs: 120 }
+Griffon Belge: { weinig: 70, veel: 100 }
+Griffon Bruxellois: { weinig: 70, veel: 100 }
+Groenendaler: { weinig: 80, veel: 120 }
+Grote Keeshond: { weinig: 100, veel: 140 }
+Grote Münsterlander: { weinig: 90, veel: 120 }
+Grote Poedel: { prijs: 120 }
+Havanezer: { weinig: 55, veel: 80 }
+Hollandse Herder: { weinig: 100, veel: 140 }
+Hovawart: { weinig: 85, veel: 120 }
+Husky: { prijs: 100, zoek: "siberische" }
+Ierse Setter: { weinig: 100, veel: 135 }
+Ierse Soft Coated Wheaten Terriër: { prijs: 120 }
+Ierse Terriër: { weinig: 85, veel: 115 }
+Ierse Wolfshond: { weinig: 125, veel: 170 }
+Italiaans Windhondje: { prijs: 40 }
+Jack Russell Terriër: { prijs: 50 }
+Japanse Spaniël: { veel: 85 }
+Kerry Blue Terriër: { weinig: 120, veel: 155 }
+King Charles Spaniël: { weinig: 60, veel: 85 }
+Kleine Keeshond: { weinig: 60, veel: 80 }
+Kleine Münsterlander: { weinig: 60, veel: 80 }
+Kooikerhondje: { weinig: 60, veel: 85 }
+Labradoodle: { prijs: 120 }
+Labrador: { weinig: 55, veel: 85 }
+Labrador Retriever: { prijs: 80 }
+Laekense Herder: { weinig: 100, veel: 140 }
+Lagotto Romagnolo: { prijs: 120 }
+Lakeland Terriër: { weinig: 100, veel: 140 }
+Landseer: { weinig: 140, veel: 180 }
+Leeuwenhondje: { weinig: 55, veel: 80, zoek: "lowchen" }
+Leonberger: { weinig: 140, veel: 180 }
+Lhasa Apso: { weinig: 55, veel: 80 }
+Maltezer: { weinig: 45, veel: 55, zoek: "maltees maltese" }
+Middenslag Keeshond: { weinig: 100, veel: 140 }
+Mopshondje: { prijs: 50, zoek: "mops pug" }
+Nachtvlinderhondje: { weinig: 60, veel: 85, zoek: "phalene papillon" }
+Newfoundlander: { weinig: 140, veel: 180, zoek: "newfie" }
+Norfolk Terriër: { weinig: 80, veel: 120 }
+Norwich Terriër: { weinig: 80, veel: 120 }
+Nova Scotia Duck Tolling Retriever: { weinig: 80, veel: 120 }
+Old English Bulldog: { prijs: 80 }
+Pekingees: { weinig: 80, veel: 105 }
+Petit Basset Griffon Vendéen: { prijs: 70 }
+Petit Brabançon: { prijs: 50 }
+Portugese Waterhond: { prijs: 120 }
+Pyrenese Berghond: { weinig: 140, veel: 180 }
+Pyrenese Herder: { weinig: 80, veel: 120 }
+Rottweiler: { prijs: 80 }
+Russische Terriër: { weinig: 130, veel: 165 }
+Saluki: { prijs: 70 }
+Samojeed: { prijs: 100 }
+Schapendoes: { weinig: 120, veel: 160 }
+Schipperke: { weinig: 70, veel: 80 }
+Schnauzer: { weinig: 85, veel: 115 }
+Schotse Collie: { prijs: 100 }
+Schotse Collie (korthaar): { prijs: 80 }
+Schotse Deerhound: { weinig: 125, veel: 170 }
+Schotse Terriër: { weinig: 80, veel: 120, zoek: "scottie" }
+Sealyham Terriër: { weinig: 80, veel: 120 }
+Shetland Sheepdog: { weinig: 80, veel: 105, zoek: "sheltie" }
+Shiba Inu: { weinig: 80, veel: 95 }
+Shih-Tzu: { weinig: 55, veel: 80, zoek: "shitzu shihtzu" }
+Silky Terriër: { weinig: 50, veel: 70 }
+Sint-Bernard: { weinig: 140, veel: 180 }
+Skye Terriër: { weinig: 120, veel: 160 }
+Springer Spaniël: { weinig: 90, veel: 155 }
+Sussex Spaniël: { weinig: 90, veel: 155 }
+Teckel (korthaar): { prijs: 50, zoek: "dashond" }
+Teckel (langhaar): { weinig: 70, veel: 95, zoek: "dashond" }
+Teckel (ruwhaar): { weinig: 70, veel: 100, zoek: "dashond" }
+Tervuerense Herder: { weinig: 80, veel: 120 }
+Tibetaanse Spaniël: { weinig: 60, veel: 80 }
+Tibetaanse Terriër: { weinig: 80, veel: 100 }
+Toypoedel: { prijs: 55 }
+Vizsla (korthaar): { prijs: 70 }
+Vlinderhondje: { weinig: 60, veel: 85, zoek: "papillon" }
+Welsh Corgi Pembroke: { weinig: 70, veel: 85 }
+Welsh Terriër: { weinig: 100, veel: 140 }
+West Highland White Terriër: { weinig: 80, veel: 120, zoek: "westie" }
+Whippet: { prijs: 50 }
+Yorkshire Terriër (groot met kort haar): { prijs: 60, zoek: "yorkie" }
+Yorkshire Terriër (groot met lang haar): { weinig: 55, veel: 70, zoek: "yorkie" }
+Yorkshire Terriër (klein met kort haar): { prijs: 60, zoek: "yorkie" }
+Yorkshire Terriër (klein met lang haar): { weinig: 50, veel: 70, zoek: "yorkie" }
+Zwitserse Sennenhond: { weinig: 120, veel: 160 }
+Zwitserse Witte Herdershond: { prijs: 90 }

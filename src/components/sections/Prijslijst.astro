@@ -1,0 +1,148 @@
+---
+/**
+ * Prijslijst met zoekveld. Bron: src/content/prijslijst.yaml.
+ * - Typen filtert meteen; accenten, volgorde van woorden en kleine typfouten maken niet uit.
+ * - Zonder zoekopdracht: de eerste rassen + een knop voor de volledige lijst.
+ * - Zonder JavaScript: gewoon de volledige lijst.
+ */
+import { getCollection } from 'astro:content';
+import { site } from '../../site.config';
+
+const plat = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const sorteer = new Intl.Collator('nl', { sensitivity: 'base' });
+const rassen = (await getCollection('prijslijst'))
+  .map(({ id, data }) => ({ naam: id, ...data, zoekterm: plat(`${id} ${data.zoek ?? ''}`) }))
+  .sort((a, b) => sorteer.compare(a.naam, b.naam));
+const tel = `tel:${site.contact.phone.replace(/[^+\d]/g, '')}`;
+---
+
+<div class="prijzen" data-prijzen>
+  <div class="prijzen__zoek" data-zoekblok hidden>
+    <label for="ras">Welk ras is je hond?</label>
+    <div class="prijzen__veld">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+      <input id="ras" type="search" placeholder="Bv. poedel of golden" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" />
+    </div>
+    <p class="prijzen__status" role="status" data-status></p>
+  </div>
+
+  <ul class="prijzen__lijst" data-lijst>
+    {rassen.map((r) => (
+      <li data-zoek={r.zoekterm}>
+        <span class="prijzen__ras">{r.naam}</span>
+        <span class="prijzen__prijs">
+          {r.prijs && <span class="prijzen__bedrag">€ {r.prijs}</span>}
+          {r.weinig && <span class="prijzen__bedrag">€ {r.weinig} <small>weinig vacht</small></span>}
+          {r.veel && <span class="prijzen__bedrag">€ {r.veel} <small>veel vacht</small></span>}
+        </span>
+      </li>
+    ))}
+  </ul>
+
+  <p class="prijzen__leeg" data-leeg hidden>
+    Dit ras staat niet in de lijst. Bel <a href={tel}>{site.contact.phone}</a> of mail
+    <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> voor een richtprijs.
+  </p>
+
+  <button type="button" class="btn btn--outline" aria-expanded="false" data-alles hidden>Toon alle {rassen.length} rassen</button>
+</div>
+
+<script>
+  const START = 8;
+  const plat = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+  /** Aantal letters verschil tussen twee woorden (Levenshtein) */
+  const verschil = (a: string, b: string) => {
+    let rij = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const nieuw = [i];
+      for (let j = 1; j <= b.length; j++) nieuw[j] = Math.min(rij[j] + 1, nieuw[j - 1] + 1, rij[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      rij = nieuw;
+    }
+    return rij[b.length];
+  };
+  /** Lijkt het getypte woord op (het begin van) een van de woorden? */
+  const lijktOp = (woord: string, doel: string) => {
+    if (woord.length < 4) return doel.includes(woord);
+    const marge = woord.length >= 7 ? 2 : 1;
+    return doel.split(' ').some((d) => verschil(woord, d) <= marge || verschil(woord, d.slice(0, woord.length)) <= marge);
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-prijzen]').forEach((blok) => {
+    const vind = <T extends HTMLElement>(naam: string) => blok.querySelector<T>(`[data-${naam}]`)!;
+    const veld = blok.querySelector<HTMLInputElement>('input')!;
+    const rijen = Array.from(vind('lijst').children) as HTMLElement[];
+    const knop = vind<HTMLButtonElement>('alles');
+    const status = vind('status');
+    const leeg = vind('leeg');
+    let alles = false;
+
+    const toon = () => {
+      const woorden = plat(veld.value).split(' ').filter(Boolean);
+      const zoekt = woorden.length > 0;
+      let gevonden = rijen;
+      let ongeveer = false;
+      if (zoekt) {
+        gevonden = rijen.filter((r) => woorden.every((w) => r.dataset.zoek!.includes(w)));
+        if (!gevonden.length) {
+          gevonden = rijen.filter((r) => woorden.every((w) => lijktOp(w, r.dataset.zoek!)));
+          ongeveer = gevonden.length > 0;
+        }
+      } else if (!alles) gevonden = rijen.slice(0, START);
+
+      const zichtbaar = new Set(gevonden);
+      rijen.forEach((r) => (r.hidden = !zichtbaar.has(r)));
+      leeg.hidden = gevonden.length > 0;
+      knop.hidden = zoekt;
+      knop.textContent = alles ? 'Toon minder' : `Toon alle ${rijen.length} rassen`;
+      knop.setAttribute('aria-expanded', String(alles));
+      const aantal = `${gevonden.length} ${gevonden.length === 1 ? 'ras' : 'rassen'} gevonden`;
+      status.textContent = !zoekt ? '' : ongeveer ? 'Bedoel je misschien:' : gevonden.length ? aantal : '';
+    };
+
+    veld.addEventListener('input', toon);
+    // Enter (of "zoek" op gsm) sluit het toetsenbord, zodat de prijzen in beeld komen
+    veld.addEventListener('keydown', (e) => e.key === 'Enter' && veld.blur());
+    knop.addEventListener('click', () => {
+      alles = !alles;
+      toon();
+      if (!alles) blok.scrollIntoView({ block: 'start' });
+    });
+    vind('zoekblok').hidden = false;
+    toon();
+  });
+</script>
+
+<style>
+  .prijzen { scroll-margin-top: calc(var(--header-height) + 1rem); }
+  .prijzen__zoek label { display: block; margin-bottom: var(--space-xs); font-size: var(--text-l); }
+  .prijzen__veld { position: relative; }
+  .prijzen__veld svg {
+    position: absolute; left: 1.1rem; top: 50%; width: 1.4rem; height: 1.4rem; transform: translateY(-50%);
+    fill: none; stroke: var(--color-accent-text); stroke-width: 2; stroke-linecap: round; pointer-events: none;
+  }
+  .prijzen__veld input {
+    width: 100%; padding: 0.85em 1.1em 0.85em 3.1rem; font-size: max(1rem, var(--text-m));
+    border: 2px solid var(--color-accent); border-radius: var(--radius-button); background: var(--color-bg);
+  }
+  .prijzen__veld input::placeholder { color: var(--color-text-muted); opacity: 1; }
+  .prijzen__status { min-height: 1.6em; margin-block: var(--space-xs); color: var(--color-text-muted); font-size: var(--text-s); }
+
+  .prijzen__lijst { list-style: none; padding: 0; border-top: 1px solid var(--color-border); }
+  .prijzen__lijst li {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-s);
+    padding-block: 0.7rem; border-bottom: 1px solid var(--color-border);
+  }
+  .prijzen__lijst li[hidden] { display: none; }
+  .prijzen__prijs { display: flex; flex: none; text-align: right; }
+  .prijzen__bedrag { width: 6.5rem; font-size: var(--text-l); line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .prijzen__bedrag small { display: block; font-size: 0.8125rem; color: var(--color-text-muted); }
+  .prijzen__leeg { padding: var(--space-m); background: var(--color-bg-alt); border-radius: var(--radius-m); }
+  .prijzen .btn { margin-top: var(--space-m); }
+  .prijzen .btn[hidden] { display: none; }
+  @media (max-width: 600px) {
+    .prijzen__bedrag { width: 5.1rem; }
+    .prijzen__bedrag small { font-size: 0.75rem; }
+    .prijzen .btn { width: 100%; }
+  }
+</style>

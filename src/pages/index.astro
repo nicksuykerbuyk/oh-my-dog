@@ -1,20 +1,140 @@
 ---
-/**
- * Homepage: wordt per klant volledig zelf gebouwd.
- * Dit is enkel een tijdelijke plaatshouder zodat de starter bouwt.
- */
+import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContactBlock from '../components/sections/ContactBlock.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import Prijslijst from '../components/sections/Prijslijst.astro';
+import { site } from '../site.config';
+import hero from '../assets/hero.jpg';
+import leen from '../assets/leen.jpg';
+import route from '../assets/route.jpg';
+import salon1 from '../assets/salon-1.jpg';
+import salon2 from '../assets/salon-2.jpg';
+import salon3 from '../assets/salon-3.jpg';
+import salon4 from '../assets/salon-4.jpg';
+
+const { contact } = site;
+const tel = `tel:${contact.phone.replace(/[^+\d]/g, '')}`;
+const adres = `${contact.address.street}, ${contact.address.postalCode} ${contact.address.city}`;
+const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(adres)}`;
 ---
 
-<BaseLayout noindex>
-  <section class="section">
-    <div class="container container--narrow stack">
-      <p class="eyebrow">Billie Branding starter</p>
-      <h1>Hier komt de homepage</h1>
-      <p>Deze pagina wordt per klant op maat gebouwd.</p>
+<BaseLayout noindex={!site.live} title="Hondentrimsalon in Kalmthout">
+  <section class="hero">
+    <Picture src={hero} alt="Corgi die in de camera kijkt" widths={[800, 1200, 1799]} sizes="(max-width: 760px) 180vw, 100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" pictureAttributes={{ class: 'hero__foto' }} />
+    <div class="container hero__inner">
+      <div class="hero__tekst stack">
+        <h1 class="titel">Oh! My Dog <span>Uw hondentrimsalon in Kalmthout</span></h1>
+        <div class="knoppen">
+          <a class="btn btn--primary" href="#contact">Maak een afspraak</a>
+          <a class="btn btn--outline" href="#prijzen">Bekijk de prijzen</a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <ContactBlock />
+  <section id="over-ons" class="section">
+    <div class="container over">
+      <div class="stack">
+        <h2 class="titel">Over ons</h2>
+        <p>Mijn naam is Leen Van Noten, getrouwd en mama van vier kinderen en een huis vol dieren. Na twee jaar opleiding en vele uren stage is mijn droom uitgekomen om mijn eigen trimsalon te openen, gelegen in Kalmthout. Met een groot hart voor dieren kan ik je bij deze al wel vertellen dat je hond in heel goede handen is bij Oh! My Dog, een plek waar jouw hond op de eerste plaats komt en met veel zorg en aandacht zal worden getrimd.</p>
+        <p>Ik kijk er ontzettend hard naar uit om jouw hond te mogen verwelkomen. Had je graag wat meer info of wil je graag een afspraak maken, aarzel dan zeker niet om me te contacteren.</p>
+      </div>
+      <Picture src={leen} alt="Leen Van Noten aan de trimtafel in haar salon" widths={[400, 700, 1000]} sizes="(max-width: 860px) 92vw, 480px" formats={['avif', 'webp']} />
+    </div>
+
+    <ul class="container diensten">
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="18.5" r="3" /><circle cx="18.5" cy="18.5" r="3" /><path d="M7.4 16.2 19 2.5M16.6 16.2 5 2.5" /></svg>
+        <h3>Trimmen / knippen / scheren</h3>
+        <p>Elk kapsel op verzoek van de klant gemaakt.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5S5 10 5 15a7 7 0 0 0 14 0c0-5-7-12.500-7-12.500Z" /><path d="M8.500 15.500a3.500 3.500 0 0 0 3 3.300" /></svg>
+        <h3>Wassen &amp; drogen</h3>
+        <p>Ik gebruik alleen professionele producten, zorgvuldig uitgekozen voor elke soort vacht.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v4H3zM5 9v11M8.500 9v11M12 9v11M15.500 9v11M19 9v11" /></svg>
+        <h3>Ontwollen &amp; borstelen</h3>
+        <p>Ik maak gebruik van speciale sprays om de vachtstructuur niet te beschadigen.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="impressie" class="section section--primary">
+    <div class="container stack">
+      <h2 class="titel">Impressie</h2>
+      <Gallery images={[
+        { src: salon2, alt: 'Het trimsalon met trimtafel, wasbak en werkblad' },
+        { src: salon4, alt: 'De trimtafel en de wasbak voor honden' },
+        { src: salon3, alt: 'De trimtafel voor het werkblad met roze tegels' },
+        { src: salon1, alt: 'De inkom van het salon met een zitbankje' },
+      ]} />
+    </div>
+  </section>
+
+  <section id="prijzen" class="section">
+    <div class="container container--narrow stack">
+      <h2 class="titel">Prijzen</h2>
+      <p>Opgelet, alle prijzen zijn richtprijzen.</p>
+      <Prijslijst />
+    </div>
+  </section>
+
+  <section id="contact" class="section section--primary">
+    <div class="container contact">
+      <div class="stack">
+        <h2 class="titel">Maak een afspraak</h2>
+        <p>Jouw hond is in goede handen bij Oh! My Dog en zal met veel zorg en aandacht worden getrimd. Had je graag wat meer info of wil je graag een afspraak maken, aarzel dan zeker niet om me te contacteren.</p>
+        <div class="knoppen">
+          <a class="btn btn--primary" href={tel}>Bel {contact.phone}</a>
+          <a class="btn btn--outline" href={`mailto:${contact.email}`}>Stuur een mail</a>
+        </div>
+        <address>
+          {contact.person}<br />
+          <a href={maps} target="_blank" rel="noopener">{adres}</a><br />
+          <a href={`mailto:${contact.email}`}>{contact.email}</a><br />
+          {contact.vat}
+        </address>
+      </div>
+      <a class="contact__route" href={maps} target="_blank" rel="noopener">
+        <Picture src={route} alt="Wegbeschrijving naar het salon, bij het rondpunt van de Brasschaatsteenweg en de Heikantstraat. Open in Google Maps." widths={[400, 700, 1100]} sizes="(max-width: 860px) 92vw, 540px" formats={['avif', 'webp']} />
+      </a>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .knoppen { display: flex; flex-wrap: wrap; gap: var(--space-s); }
+
+  .hero { position: relative; background: #e3e2e2; overflow: hidden; }
+  .hero :global(.hero__foto) { position: absolute; inset: 0; }
+  .hero :global(.hero__foto img) { width: 100%; height: 100%; object-fit: cover; object-position: 30% 100%; }
+  .hero__inner { position: relative; display: grid; align-items: center; min-height: clamp(30rem, 72vh, 44rem); }
+  .hero__tekst { width: 46%; margin-left: auto; }
+  .hero h1 { font-size: var(--text-hero); }
+  .hero h1 span { display: block; margin-top: 0.4em; font-size: var(--text-l); }
+
+  .over { display: grid; grid-template-columns: 1.25fr 1fr; gap: var(--space-xl); align-items: center; }
+  .over :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-l); }
+
+  .diensten { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-l); margin-top: var(--space-xl); padding: 0; list-style: none; text-align: center; }
+  .diensten svg { width: 3.75rem; height: 3.75rem; margin: 0 auto var(--space-s); fill: none; stroke: var(--color-accent); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  .diensten p { margin-top: var(--space-xs); color: var(--color-text-muted); }
+
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: center; }
+  .contact address { font-style: normal; line-height: 1.9; }
+  .contact .btn--primary { color: var(--color-accent-contrast); }
+  .contact .btn--outline:hover { background: var(--color-primary-contrast); color: var(--color-primary); }
+  .contact__route :global(img) { width: 100%; border-radius: var(--radius-l); }
+
+  @media (max-width: 860px) {
+    .over, .contact, .diensten { grid-template-columns: 1fr; gap: var(--space-l); }
+  }
+  @media (max-width: 760px) {
+    .hero__inner { align-items: start; min-height: 0; padding-block: var(--space-l) 21rem; }
+    .hero__tekst { width: 100%; }
+    .hero :global(.hero__foto) { top: auto; height: 100%; }
+    .hero :global(.hero__foto img) { position: absolute; bottom: 0; height: 24rem; object-position: 32% 100%; }
+  }
+</style>

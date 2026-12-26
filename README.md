@@ -1,3 +1,15 @@
+# Oh! My Dog (oh-mydog.be)
+
+Statische Astro-site van hondentrimsalon Oh! My Dog, Kalmthout. Eén pagina + privacyverklaring, zonder contactformulier (bellen of mailen).
+
+- **Prijzen aanpassen:** `src/content/prijslijst.yaml`. Eén regel per ras; uitleg staat bovenaan het bestand. Een fout in het bestand laat de build mislukken, de vorige versie blijft dan online.
+- **Klantgegevens:** `src/site.config.ts`. `live: true` bij de livegang (haalt ook noindex weg).
+- **Publiceren:** elke push naar `main` gaat automatisch online via de Cloudflare Worker `oh-my-dog`.
+
+Hieronder de algemene uitleg van de starter. Onderdelen over formulier, Turnstile en SMTP gelden hier niet.
+
+---
+
 # Billie Branding – Astro starter
 
 Technisch fundament voor statische klantsites op Cloudflare. Dit is **geen kant-en-klare site**: zoals bij de Bricks blueprint zitten hier alleen header, footer, enkele standaardsecties en de techniek in. De homepage en de andere pagina's bouwen we per klant zelf.
